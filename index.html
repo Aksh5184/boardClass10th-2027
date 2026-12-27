@@ -71,9 +71,9 @@
     /* Ad Containers */
     .ad-wrap { max-width: 1100px; width: 100%; margin: 1rem auto; padding: 0 1.15rem; }
     .ad-slot {
-      background: var(--surface); border: 1px dashed var(--border); border-radius: 10px;
-      min-height: 70px; display: flex; align-items: center; justify-content: center;
-      color: var(--muted); font-size: 0.76rem; text-align: center; padding: 0.4rem; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      min-height: 60px; display: flex; align-items: center; justify-content: center;
+      padding: 0.4rem; overflow: hidden;
     }
 
     main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 0 1.15rem 2.5rem; }
@@ -93,7 +93,7 @@
     .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
 
     /* VIEW 1: SUBJECT HEADINGS GRID */
-    .section-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
+    .section-title { font-weight: 800; margin-bottom: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
     .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
     .subject-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
@@ -210,14 +210,19 @@
     </nav>
   </header>
 
-  <!-- =========================================================
-       AD SLOT 1: TOP BANNER (Stays visible on ALL views & PDF Reader!)
-       Paste your Adsterra 320x50 / 728x90 Banner Script inside this div
-       ========================================================= -->
+  <!-- AD SLOT 1: TOP 320x50 BANNER -->
   <div class="ad-wrap">
     <div class="ad-slot">
-      <!-- PASTE ADSTERRA AD UNIT 1 CODE HERE -->
-      [ TOP BANNER AD SLOT ]
+      <script>
+        atOptions = {
+          'key' : '297c6dd9022bb8848a32885621a3649d',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/297c6dd9022bb8848a32885621a3649d"></script>
     </div>
   </div>
 
@@ -281,14 +286,11 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       AD SLOT 2: BOTTOM NATIVE BANNER (Visible on ALL views & PDF Reader!)
-       Paste your Adsterra Native Banner Script inside this div
-       ========================================================= -->
+  <!-- AD SLOT 2: BOTTOM NATIVE BANNER -->
   <div class="ad-wrap">
-    <div class="ad-slot" style="min-height: 110px;">
-      <!-- PASTE ADSTERRA AD UNIT 2 CODE HERE -->
-      [ BOTTOM NATIVE BANNER AD SLOT ]
+    <div class="ad-slot" style="min-height: 110px; display: block;">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/cb2dd5d3601b33c7eead1fd2ce74fde4"></script>
+      <div id="container-cb2dd5d3601b33c7eead1fd2ce74fde4"></div>
     </div>
   </div>
 
@@ -301,7 +303,7 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
     // =========================================================
-    // SUBJECTS & SAMPLE PAPERS DATA
+    // SUBJECTS & SAMPLE PAPERS DATA (Matched to Sample_Papers/)
     // =========================================================
     const SUBJECTS = [
       {
@@ -310,28 +312,56 @@
         code: "CBSE CODE 041 • 2026–27",
         icon: "∑",
         iconClass: "icon-math",
-        summary: "7 ultra-challenging, zero-NCERT-clone mock papers including the 5-Paper Master Booklet and Achievers Beast Editions.",
+        summary: "7 original Beyond-HOTS & Olympiad-level Mathematics Standard sample papers aligned to the 2026–27 CBSE blueprint.",
         papers: [
           {
-            title: "Maths Standard — 5-Paper Master Booklet",
-            tag: "5 Full Papers",
-            pages: "44 Pages • 80 Marks Each",
-            desc: "Complete 5-paper Beyond-HOTS mock series covering Twin-Roller Tangents, Lunes, and Final Boss Edition.",
-            file: "papers/CBSE_Class10_Maths_Standard_5_Sample_Papers_Master_2026-27.pdf"
+            title: "Mathematics Standard — Sample Paper 1",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf"
           },
           {
-            title: "Maths Standard — Achievers Beast Paper 1",
-            tag: "Beyond-HOTS",
-            pages: "8 Pages • 38 Questions",
-            desc: "Olympiad-level paper featuring Optics-Trigonometry crossovers and 3-Pulley Conveyor geometry.",
-            file: "papers/CBSE_Class10_Maths_Achievers_Beast_Paper_1.pdf"
+            title: "Mathematics Standard — Sample Paper 2",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Competency-based mock paper with zero NCERT clones.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_2_2026-27.pdf"
           },
           {
-            title: "Maths Standard — Achievers Beast Paper 2",
+            title: "Mathematics Standard — Sample Paper 3",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "High-difficulty board pattern paper with case studies.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_3_2026-27.pdf"
+          },
+          {
+            title: "Mathematics Standard — Sample Paper 4",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Challenging multi-concept mock paper for 95%+ preparation.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_4_2026-27.pdf"
+          },
+          {
+            title: "Mathematics Standard — Sample Paper 5",
+            tag: "Final Boss",
+            pages: "80 Marks • 3 Hours",
+            desc: "Ultra-challenging board mock with optics & geometry crossovers.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_5_2026-27.pdf"
+          },
+          {
+            title: "Mathematics Standard — Sample Paper 6",
+            tag: "Achievers Beast",
+            pages: "80 Marks • 3 Hours",
+            desc: "Olympiad & Beyond-HOTS competency edition (Achievers Series).",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_6_2026-27.pdf"
+          },
+          {
+            title: "Mathematics Standard — Sample Paper 7",
             tag: "Zero Overlap",
-            pages: "6 Pages • 38 Questions",
-            desc: "Fresh edition with zero overlap. Features Submarine Periscope & Optical Fibre TIR Waveguide problems.",
-            file: "papers/CBSE_Class10_Maths_Achievers_Beast_Paper_2-v2.pdf"
+            pages: "80 Marks • 3 Hours",
+            desc: "Fresh high-difficulty mock paper with zero overlap.",
+            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_7_2026-27.pdf"
           }
         ]
       },
@@ -341,21 +371,42 @@
         code: "CBSE CODE 086 • 2026–27",
         icon: "⚛",
         iconClass: "icon-sci",
-        summary: "6 competency & Olympiad-level papers across Biology, Chemistry, and Physics—complete with Educator's Answer Keys.",
+        summary: "5 competency & Olympiad-level Science sample papers covering Biology, Chemistry, and Physics.",
         papers: [
           {
-            title: "Science (086) — 5-Paper Olympiad Master",
-            tag: "5 Papers + Keys",
-            pages: "92 Pages • 80 Marks Each",
-            desc: "Full 5-paper master compilation with diagrams, experimental stems, and Confidential Educator's Audit Keys.",
-            file: "papers/CBSE_Class10_Science_2026_27_Master_5_Papers.pdf"
+            title: "Science (086) — Sample Paper 1",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics.",
+            file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf"
           },
           {
-            title: "2027 Board Predictor — Science Paper 1",
-            tag: "With Answer Key",
-            pages: "12 Pages • 39 Questions",
-            desc: "Official 2026–27 blueprint with hidden Curveball Shockers and Educator's Answer Key.",
-            file: "papers/CBSE_2027_Board_Predictor_Science_Paper_1.pdf"
+            title: "Science (086) — Sample Paper 2",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Competency-based paper with experimental stems and diagrams.",
+            file: "Sample_Papers/CBSE_Class10_Science_SQP_2_2026-27.pdf"
+          },
+          {
+            title: "Science (086) — Sample Paper 3",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "High-difficulty board mock with case studies & assertion-reason.",
+            file: "Sample_Papers/CBSE_Class10_Science_SQP_3_2026-27.pdf"
+          },
+          {
+            title: "Science (086) — Sample Paper 4",
+            tag: "2026–27 SQP",
+            pages: "80 Marks • 3 Hours",
+            desc: "Full syllabus mock paper strictly excluding deleted topics.",
+            file: "Sample_Papers/CBSE_Class10_Science_SQP_4_2026-27.pdf"
+          },
+          {
+            title: "Science (086) — Sample Paper 5",
+            tag: "Final Boss",
+            pages: "80 Marks • 3 Hours",
+            desc: "Ultimate Olympiad & Beyond-HOTS Science board predictor.",
+            file: "Sample_Papers/CBSE_Class10_Science_SQP_5_2026-27.pdf"
           }
         ]
       }
@@ -385,7 +436,7 @@
             <p>${sub.summary}</p>
           </div>
           <div class="subject-footer">
-            <span>${sub.papers.length} PDF Files Available</span>
+            <span>${sub.papers.length} Sample Papers</span>
             <span class="open-arrow">View Papers →</span>
           </div>
         </article>
@@ -416,7 +467,7 @@
             <p>${p.desc}</p>
           </div>
           <div>
-            <div class="meta"><span>${p.pages}</span><span>3 Hrs • Free</span></div>
+            <div class="meta"><span>${p.pages}</span><span>Free PDF</span></div>
             <div class="actions">
               <button class="btn btn-primary" onclick="openInBuiltReader(${idx})">📖 Read In-Built</button>
               <a class="btn btn-outline" href="${p.file}" target="_blank" download>⬇ Download</a>
@@ -467,7 +518,7 @@
         renderScale = window.innerWidth < 600 ? 1.15 : 1.45;
         await renderPage(currentPage);
       } catch (err) {
-        readerStatus.innerHTML = `Could not load PDF in viewer. Make sure the filename in your <code>papers/</code> folder matches.<br><br><a class="btn btn-primary" href="${paper.file}" target="_blank">Open Raw PDF</a>`;
+        readerStatus.innerHTML = `Could not load PDF in viewer. Make sure the file exists in <code>Sample_Papers/</code>.<br><br><a class="btn btn-primary" href="${paper.file}" target="_blank">Open Raw PDF</a>`;
       }
     }
 
