@@ -158,7 +158,7 @@
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* VIEW 3: IN-BUILT PDF READER (WITH ADS VISIBLE) */
+    /* VIEW 3: IN-BUILT PDF READER */
     .reader-toolbar {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 0.85rem 1rem; margin-bottom: 0.9rem;
@@ -187,6 +187,27 @@
     .reader-status { color: #cbd5e1; font-weight: 700; font-size: 0.95rem; text-align: center; padding: 2rem; }
     .bottom-pager {
       margin-top: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem;
+    }
+
+    /* FULL SCREEN READER MODE */
+    #readerView.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      padding: 0.75rem 1rem 1.5rem;
+      overflow-y: auto;
+      width: 100vw;
+      height: 100vh;
+    }
+    #readerView.fullscreen-mode .reader-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow);
+    }
+    #readerView.fullscreen-mode .canvas-stage {
+      min-height: calc(100vh - 180px);
     }
 
     footer {
@@ -262,6 +283,7 @@
           <button class="ctrl-btn" id="nextPageBtn">Next ▶</button>
           <button class="ctrl-btn" id="zoomOutBtn">−</button>
           <button class="ctrl-btn" id="zoomInBtn">+</button>
+          <button class="ctrl-btn" id="fullScreenBtn" style="border-color: var(--primary); color: var(--primary);">⛶ Full Screen</button>
         </div>
 
         <div class="reader-controls">
@@ -416,12 +438,14 @@
     const subjectsView = document.getElementById("subjectsView");
     const papersView = document.getElementById("papersView");
     const readerView = document.getElementById("readerView");
+    const fullScreenBtn = document.getElementById("fullScreenBtn");
 
     let currentSubject = null;
     let pdfDoc = null;
     let currentPage = 1;
     let renderScale = 1.35;
     let isRendering = false;
+    let isFullScreen = false;
     let timerSec = 10800;
     let timerInt = null;
 
@@ -444,6 +468,7 @@
     }
 
     function showSubjects() {
+      exitFullScreen();
       stopTimer();
       subjectsView.classList.remove("view-hidden");
       papersView.classList.add("view-hidden");
@@ -483,11 +508,54 @@
     }
 
     function backToPapers() {
+      exitFullScreen();
       stopTimer();
       readerView.classList.add("view-hidden");
       papersView.classList.remove("view-hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    // =========================================================
+    // FULL SCREEN MODE LOGIC
+    // =========================================================
+    function enterFullScreen() {
+      isFullScreen = true;
+      readerView.classList.add("fullscreen-mode");
+      document.body.style.overflow = "hidden";
+      fullScreenBtn.textContent = "✕ Exit Full";
+      if (readerView.requestFullscreen) {
+        readerView.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function exitFullScreen() {
+      if (!isFullScreen) return;
+      isFullScreen = false;
+      readerView.classList.remove("fullscreen-mode");
+      document.body.style.overflow = "";
+      fullScreenBtn.textContent = "⛶ Full Screen";
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    fullScreenBtn.onclick = () => {
+      if (isFullScreen) exitFullScreen();
+      else enterFullScreen();
+    };
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && isFullScreen) {
+        isFullScreen = false;
+        readerView.classList.remove("fullscreen-mode");
+        document.body.style.overflow = "";
+        fullScreenBtn.textContent = "⛶ Full Screen";
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isFullScreen) exitFullScreen();
+    });
 
     // =========================================================
     // IN-BUILT PDF.JS READER
