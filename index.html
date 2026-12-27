@@ -140,6 +140,9 @@
       font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 999px;
       background: rgba(16, 185, 129, 0.14); color: var(--accent);
     }
+    .tag-free {
+      background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35);
+    }
     .paper-card h3 { font-size: 1.1rem; font-weight: 800; margin-top: 0.45rem; }
     .paper-card p { font-size: 0.86rem; color: var(--muted); margin-top: 0.35rem; }
     .meta {
@@ -148,7 +151,7 @@
     }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.75rem; }
     .btn {
-      padding: 0.68rem 0.75rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem;
+      padding: 0.68rem 0.65rem; border-radius: 9px; font-weight: 700; font-size: 0.82rem;
       cursor: pointer; border: 1px solid transparent; text-align: center; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; transition: 0.15s;
     }
@@ -156,6 +159,7 @@
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-green { background: var(--accent); color: #fff; }
 
     /* VIEW 3: IN-BUILT PDF READER */
     .reader-toolbar {
@@ -188,93 +192,71 @@
       margin-top: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem;
     }
 
-    /* FULLSCREEN OVERLAY BARS (Hidden in normal mode) */
+    /* FULLSCREEN OVERLAY BARS */
     .fs-top-strip, .fs-bottom-bar { display: none; }
-
-    /* PURE PDF FULL SCREEN MODE */
     #readerView.fullscreen-mode {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000;
-      padding: 0;
-      margin: 0;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
+      position: fixed; inset: 0; z-index: 9999; background: #000;
+      padding: 0; margin: 0; width: 100vw; height: 100vh; display: flex; flex-direction: column;
     }
     #readerView.fullscreen-mode .breadcrumb-bar,
     #readerView.fullscreen-mode .reader-toolbar,
-    #readerView.fullscreen-mode .bottom-pager {
-      display: none !important;
-    }
-
-    /* Slim Top Strip (Keeps Timer at Top-Right WITHOUT blocking PDF text!) */
+    #readerView.fullscreen-mode .bottom-pager { display: none !important; }
     #readerView.fullscreen-mode .fs-top-strip {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.5rem;
-      background: #090d16;
-      border-bottom: 1px solid #1e293b;
-      padding: 0.4rem 0.75rem;
-      flex-shrink: 0;
+      display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem;
+      background: #090d16; border-bottom: 1px solid #1e293b; padding: 0.4rem 0.75rem; flex-shrink: 0;
     }
-
-    /* Centered Scrollable & Zoomable PDF Area */
     #readerView.fullscreen-mode .canvas-stage {
-      flex: 1;
-      border: none;
-      border-radius: 0;
-      padding: 0;
-      background: #000;
-      min-height: 0;
-      width: 100vw;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
+      flex: 1; border: none; border-radius: 0; padding: 0; background: #000;
+      min-height: 0; width: 100vw; overflow: auto; -webkit-overflow-scrolling: touch;
     }
-    #readerView.fullscreen-mode #pdfCanvas {
-      border-radius: 0;
-      box-shadow: none;
-      margin: auto;
-    }
-
-    /* Slim Bottom Bar (Zoom + Page Switcher) */
+    #readerView.fullscreen-mode #pdfCanvas { border-radius: 0; box-shadow: none; margin: auto; }
     #readerView.fullscreen-mode .fs-bottom-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #090d16;
-      border-top: 1px solid #1e293b;
-      padding: 0.45rem 0.85rem;
-      flex-shrink: 0;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #090d16; border-top: 1px solid #1e293b; padding: 0.45rem 0.85rem;
+      flex-shrink: 0; color: #fff; font-size: 0.8rem; font-weight: 800;
     }
-
     .fs-mini-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 0.28rem 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14); color: #fff; border: none;
+      border-radius: 7px; padding: 0.28rem 0.65rem; font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
     .fs-mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .fs-exit-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 0.28rem 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: #ef4444; color: #fff; border: none; border-radius: 7px;
+      padding: 0.28rem 0.65rem; font-size: 0.78rem; font-weight: 800; cursor: pointer;
     }
+
+    /* PROFESSIONAL AD-GATE MODAL */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(6px); z-index: 200; padding: 1rem; align-items: center; justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .gate-box {
+      background: var(--surface); border: 1px solid var(--border); width: 100%; max-width: 440px;
+      border-radius: 18px; padding: 1.6rem; text-align: center; box-shadow: var(--shadow);
+    }
+    .gate-icon {
+      width: 48px; height: 48px; margin: 0 auto 0.9rem; border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14); color: var(--primary); border: 1px solid rgba(59, 130, 246, 0.3);
+      display: grid; place-items: center; font-size: 1.35rem;
+    }
+    .gate-box h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.4rem; }
+    .gate-paper-name {
+      font-size: 0.82rem; font-weight: 700; color: var(--primary);
+      background: rgba(59, 130, 246, 0.1); padding: 0.35rem 0.7rem; border-radius: 8px;
+      margin: 0.65rem 0 0.85rem; display: inline-block;
+    }
+    .gate-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.1rem; }
+    .step-badge {
+      display: none; font-size: 0.76rem; font-weight: 800; color: var(--accent);
+      margin-bottom: 0.6rem; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .progress-wrap {
+      width: 100%; height: 6px; background: var(--card); border-radius: 999px;
+      overflow: hidden; margin: 0.75rem 0 1rem; display: none;
+    }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s linear; }
+    .gate-note { font-size: 0.74rem; color: var(--muted); margin-top: 0.85rem; }
 
     footer {
       border-top: 1px solid var(--border); text-align: center; padding: 1.5rem 1.15rem;
@@ -319,7 +301,7 @@
       <div class="hero">
         <div class="pill">CBSE Class X • Session 2026–27 Syllabus</div>
         <h1>Select Your <span>Subject</span> to Start Practicing</h1>
-        <p>100% original Beyond-HOTS & Olympiad-level board mock papers. Read directly inside our in-built browser viewer or download print-ready PDFs for free.</p>
+        <p>100% original Beyond-HOTS & Olympiad-level board mock papers. Sample Paper 1 of every subject is completely free with no ads.</p>
       </div>
 
       <div class="section-title">Choose a Subject</div>
@@ -358,11 +340,11 @@
             <button class="ctrl-btn" id="startTimerBtn" style="padding:0.2rem 0.5rem;">Start</button>
             <button class="ctrl-btn" id="resetTimerBtn" style="padding:0.2rem 0.5rem;">Reset</button>
           </div>
-          <a id="readerDownloadBtn" href="#" target="_blank" download class="btn btn-primary" style="padding: 0.42rem 0.8rem; font-size: 0.82rem;">⬇ Download PDF</a>
+          <button id="readerDownloadBtn" class="btn btn-primary" style="padding: 0.42rem 0.8rem; font-size: 0.82rem;">⬇ Download PDF</button>
         </div>
       </div>
 
-      <!-- FULLSCREEN TOP STRIP (Timer at Top-Right, Never Blocks PDF) -->
+      <!-- FULLSCREEN TOP STRIP -->
       <div class="fs-top-strip">
         <span style="font-size:0.82rem; font-weight:800; color:#fff;">⏱ <span id="fsExamClock">03:00:00</span></span>
         <button class="fs-mini-btn" id="fsTimerToggle">▶</button>
@@ -374,7 +356,7 @@
         <canvas id="pdfCanvas" style="display:none;"></canvas>
       </div>
 
-      <!-- FULLSCREEN BOTTOM BAR (Zoom + Page Controls) -->
+      <!-- FULLSCREEN BOTTOM BAR -->
       <div class="fs-bottom-bar">
         <div style="display:flex; align-items:center; gap:0.4rem;">
           <button class="fs-mini-btn" id="fsZoomOut">−</button>
@@ -395,6 +377,32 @@
     </section>
   </main>
 
+  <!-- PROFESSIONAL SPONSOR UNLOCK MODAL -->
+  <div class="modal" id="adGateModal">
+    <div class="gate-box">
+      <div class="gate-icon" id="gateIcon">📖</div>
+      <h3 id="gateHeading">Support Free Student Access</h3>
+      <div class="gate-paper-name" id="gatePaperTitle">Sample Paper</div>
+      <p id="gateDesc">BeyondBoard is 100% free with no login or fees. View a brief sponsor message to unlock this paper.</p>
+
+      <div class="step-badge" id="gateStepBadge">Step 1 of 2</div>
+      <div class="progress-wrap" id="gateProgressWrap">
+        <div class="progress-bar" id="gateProgressBar"></div>
+      </div>
+
+      <button class="btn btn-primary" id="gateActionBtn" style="width:100%; padding:0.8rem; font-size:0.92rem;">
+        Watch Ad to Open
+      </button>
+      <a class="btn btn-green" id="gateDirectDownload" href="#" target="_blank" download style="width:100%; padding:0.8rem; font-size:0.92rem; display:none;">
+        ✓ Ready — Click to Download PDF
+      </a>
+      <button class="btn btn-outline" id="gateCancelBtn" style="width:100%; margin-top:0.55rem; padding:0.6rem;">
+        Cancel
+      </button>
+      <div class="gate-note" id="gateNote">Opens a sponsor tab briefly • Unlocks automatically after verification.</div>
+    </div>
+  </div>
+
   <!-- AD SLOT 2: BOTTOM NATIVE BANNER -->
   <div class="ad-wrap">
     <div class="ad-slot" style="min-height: 110px; display: block;">
@@ -408,6 +416,9 @@
   </footer>
 
   <script>
+    // ADSTERRA SMARTLINK URL
+    const SPONSOR_AD_URL = "https://asiafilm.org/4/70dd748d4b9296ce5957b9f48cbf4fc2";
+
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
     const SUBJECTS = [
@@ -419,7 +430,7 @@
         iconClass: "icon-math",
         summary: "7 original Beyond-HOTS & Olympiad-level Mathematics Standard sample papers aligned to the 2026–27 CBSE blueprint.",
         papers: [
-          { title: "Mathematics Standard — Sample Paper 1", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E. 100% Free to open & download.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf" },
           { title: "Mathematics Standard — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Competency-based mock paper with zero NCERT clones.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_2_2026-27.pdf" },
           { title: "Mathematics Standard — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty board pattern paper with case studies.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_3_2026-27.pdf" },
           { title: "Mathematics Standard — Sample Paper 4", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Challenging multi-concept mock paper for 95%+ preparation.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_4_2026-27.pdf" },
@@ -436,7 +447,7 @@
         iconClass: "icon-sci",
         summary: "5 competency & Olympiad-level Science sample papers covering Biology, Chemistry, and Physics.",
         papers: [
-          { title: "Science (086) — Sample Paper 1", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics.", file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf" },
+          { title: "Science (086) — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics. 100% Free to open & download.", file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf" },
           { title: "Science (086) — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Competency-based paper with experimental stems and diagrams.", file: "Sample_Papers/CBSE_Class10_Science_SQP_2_2026-27.pdf" },
           { title: "Science (086) — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty board mock with case studies & assertion-reason.", file: "Sample_Papers/CBSE_Class10_Science_SQP_3_2026-27.pdf" },
           { title: "Science (086) — Sample Paper 4", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Full syllabus mock paper strictly excluding deleted topics.", file: "Sample_Papers/CBSE_Class10_Science_SQP_4_2026-27.pdf" },
@@ -451,6 +462,7 @@
     const canvasStage = document.getElementById("canvasStage");
 
     let currentSubject = null;
+    let activePaperIdx = 0;
     let pdfDoc = null;
     let currentPage = 1;
     let zoomFactor = 1.0;
@@ -459,6 +471,131 @@
     let timerSec = 10800;
     let timerInt = null;
 
+    // Ad Gate State (1 ad for Preview, 2 ads for Download)
+    const adGateModal = document.getElementById("adGateModal");
+    const gateActionBtn = document.getElementById("gateActionBtn");
+    const gateDirectDownload = document.getElementById("gateDirectDownload");
+    const gateProgressWrap = document.getElementById("gateProgressWrap");
+    const gateProgressBar = document.getElementById("gateProgressBar");
+    const gateStepBadge = document.getElementById("gateStepBadge");
+    let pendingAction = null;
+    let gateTimer = null;
+
+    function openAdGate(mode, paperIdx) {
+      const paper = currentSubject.papers[paperIdx];
+
+      // Paper 1 of Maths & Science are 100% free — bypass ad gate completely
+      if (paper.free) {
+        if (mode === "preview") {
+          openInBuiltReader(paperIdx);
+        } else {
+          triggerFileDownload(paper.file);
+        }
+        return;
+      }
+
+      const adsRequired = mode === "download" ? 2 : 1;
+      pendingAction = { mode, paperIdx, paper, adsRequired, adsWatched: 0 };
+
+      clearInterval(gateTimer);
+      gateProgressWrap.style.display = "none";
+      gateProgressBar.style.width = "0%";
+      gateDirectDownload.style.display = "none";
+      gateActionBtn.style.display = "inline-flex";
+      gateActionBtn.disabled = false;
+
+      document.getElementById("gatePaperTitle").textContent = paper.title;
+      if (mode === "preview") {
+        document.getElementById("gateIcon").textContent = "📖";
+        document.getElementById("gateHeading").textContent = "Open Sample Paper";
+        document.getElementById("gateDesc").textContent = "BeyondBoard is 100% free for students. View 1 brief sponsor message to open this paper in the in-built reader.";
+        gateStepBadge.style.display = "none";
+        gateActionBtn.textContent = "Watch Ad to Open";
+        document.getElementById("gateNote").textContent = "Opens 1 sponsor tab briefly • Your paper unlocks in 5 seconds.";
+      } else {
+        document.getElementById("gateIcon").textContent = "⬇";
+        document.getElementById("gateHeading").textContent = "Download Print-Ready PDF";
+        document.getElementById("gateDesc").textContent = "Viewing 2 brief sponsor messages keeps our servers and 2026–27 sample papers completely free for everyone.";
+        gateStepBadge.style.display = "block";
+        gateStepBadge.textContent = "Step 1 of 2";
+        gateActionBtn.textContent = "Watch Ad to Download (1/2)";
+        document.getElementById("gateNote").textContent = "2 quick sponsor checks (5s each) • PDF download unlocks right after.";
+      }
+
+      adGateModal.classList.add("open");
+    }
+
+    function triggerFileDownload(fileUrl) {
+      const a = document.createElement("a");
+      a.href = fileUrl;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function closeAdGate() {
+      clearInterval(gateTimer);
+      adGateModal.classList.remove("open");
+    }
+
+    gateActionBtn.onclick = () => {
+      if (!pendingAction) return;
+
+      // Open Adsterra Smartlink in a new tab
+      window.open(SPONSOR_AD_URL, "_blank");
+
+      gateActionBtn.disabled = true;
+      gateProgressWrap.style.display = "block";
+
+      const currentStep = pendingAction.adsWatched + 1;
+      const totalSteps = pendingAction.adsRequired;
+      const basePct = (pendingAction.adsWatched / totalSteps) * 100;
+      const stepSpan = 100 / totalSteps;
+
+      let secondsLeft = 5;
+      gateActionBtn.textContent = totalSteps === 2
+        ? `Verifying Ad ${currentStep} of 2 (${secondsLeft}s)...`
+        : `Unlocking in ${secondsLeft}s...`;
+      gateProgressBar.style.width = `${basePct + stepSpan * 0.15}%`;
+
+      gateTimer = setInterval(() => {
+        secondsLeft--;
+        const pct = basePct + ((5 - secondsLeft) / 5) * stepSpan;
+        gateProgressBar.style.width = `${pct}%`;
+
+        if (secondsLeft > 0) {
+          gateActionBtn.textContent = totalSteps === 2
+            ? `Verifying Ad ${currentStep} of 2 (${secondsLeft}s)...`
+            : `Unlocking in ${secondsLeft}s...`;
+        } else {
+          clearInterval(gateTimer);
+          pendingAction.adsWatched++;
+
+          if (pendingAction.adsWatched < pendingAction.adsRequired) {
+            // Ready for Ad 2 of 2
+            gateStepBadge.textContent = "Step 2 of 2 — Almost Ready!";
+            gateActionBtn.disabled = false;
+            gateActionBtn.textContent = "Watch Ad 2 of 2 to Download";
+          } else if (pendingAction.mode === "preview") {
+            closeAdGate();
+            openInBuiltReader(pendingAction.paperIdx);
+          } else {
+            // Both download ads completed -> Unlock Download
+            gateStepBadge.textContent = "✓ Verified — Download Ready";
+            gateActionBtn.style.display = "none";
+            gateDirectDownload.href = pendingAction.paper.file;
+            gateDirectDownload.style.display = "inline-flex";
+            triggerFileDownload(pendingAction.paper.file);
+          }
+        }
+      }, 1000);
+    };
+
+    document.getElementById("gateCancelBtn").onclick = closeAdGate;
+    adGateModal.onclick = (e) => { if (e.target === adGateModal) closeAdGate(); };
+
+    // Render Subject Headings
     function renderSubjects() {
       document.getElementById("subjectGrid").innerHTML = SUBJECTS.map(sub => `
         <article class="subject-card" onclick="openSubject('${sub.id}')">
@@ -490,25 +627,32 @@
       if (!currentSubject) return;
 
       document.getElementById("activeSubjectHeading").textContent = currentSubject.name;
-      document.getElementById("paperGrid").innerHTML = currentSubject.papers.map((p, idx) => `
+      document.getElementById("paperGrid").innerHTML = currentSubject.papers.map((p, idx) => {
+        const isFree = Boolean(p.free);
+        return `
         <article class="paper-card">
           <div>
             <div class="paper-top">
               <span style="font-size:0.74rem;font-weight:800;color:var(--primary);text-transform:uppercase;">${currentSubject.name}</span>
-              <span class="tag">${p.tag}</span>
+              <span class="tag ${isFree ? 'tag-free' : ''}">${p.tag}</span>
             </div>
             <h3>${p.title}</h3>
             <p>${p.desc}</p>
           </div>
           <div>
-            <div class="meta"><span>${p.pages}</span><span>Free PDF</span></div>
+            <div class="meta"><span>${p.pages}</span><span>${isFree ? 'No Ads • Free' : 'Free PDF'}</span></div>
             <div class="actions">
-              <button class="btn btn-primary" onclick="openInBuiltReader(${idx})">📖 Read In-Built</button>
-              <a class="btn btn-outline" href="${p.file}" target="_blank" download>⬇ Download</a>
+              ${isFree
+                ? `<button class="btn btn-primary" onclick="openInBuiltReader(${idx})">📖 Read Free</button>
+                   <a class="btn btn-outline" href="${p.file}" target="_blank" download>⬇ Download</a>`
+                : `<button class="btn btn-primary" onclick="openAdGate('preview', ${idx})">▶ Watch Ad to Open</button>
+                   <button class="btn btn-outline" onclick="openAdGate('download', ${idx})">⬇ Download</button>`
+              }
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       subjectsView.classList.add("view-hidden");
       readerView.classList.add("view-hidden");
@@ -530,9 +674,7 @@
       zoomFactor = 1.0;
       readerView.classList.add("fullscreen-mode");
       document.body.style.overflow = "hidden";
-      if (readerView.requestFullscreen) {
-        readerView.requestFullscreen().catch(() => {});
-      }
+      if (readerView.requestFullscreen) readerView.requestFullscreen().catch(() => {});
       setTimeout(() => renderPage(currentPage), 120);
     }
 
@@ -542,15 +684,12 @@
       zoomFactor = 1.0;
       readerView.classList.remove("fullscreen-mode");
       document.body.style.overflow = "";
-      if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       setTimeout(() => renderPage(currentPage), 120);
     }
 
     document.getElementById("fullScreenBtn").onclick = enterFullScreen;
     document.getElementById("fsExitBtn").onclick = exitFullScreen;
-
     document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement && isFullScreen) {
         isFullScreen = false;
@@ -560,26 +699,20 @@
         setTimeout(() => renderPage(currentPage), 120);
       }
     });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isFullScreen) exitFullScreen(); });
+    window.addEventListener("resize", () => { if (pdfDoc && !readerView.classList.contains("view-hidden")) renderPage(currentPage); });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isFullScreen) exitFullScreen();
-    });
-
-    window.addEventListener("resize", () => {
-      if (pdfDoc && !readerView.classList.contains("view-hidden")) {
-        renderPage(currentPage);
-      }
-    });
-
-    // IN-BUILT PDF.JS READER (Auto-Fits Device Width + Full Zoom Support)
+    // IN-BUILT PDF.JS READER
     const canvas = document.getElementById("pdfCanvas");
     const ctx = canvas.getContext("2d");
     const readerStatus = document.getElementById("readerStatus");
 
+    document.getElementById("readerDownloadBtn").onclick = () => openAdGate("download", activePaperIdx);
+
     async function openInBuiltReader(paperIdx) {
+      activePaperIdx = paperIdx;
       const paper = currentSubject.papers[paperIdx];
       document.getElementById("readerTitle").textContent = paper.title;
-      document.getElementById("readerDownloadBtn").href = paper.file;
 
       papersView.classList.add("view-hidden");
       readerView.classList.remove("view-hidden");
@@ -599,7 +732,7 @@
         zoomFactor = 1.0;
         await renderPage(currentPage);
       } catch (err) {
-        readerStatus.innerHTML = `Could not load PDF in viewer.<br><br><a class="btn btn-primary" href="${paper.file}" target="_blank">Open Raw PDF</a>`;
+        readerStatus.innerHTML = `Could not load PDF in viewer.<br><br><button class="btn btn-primary" onclick="openAdGate('download', ${paperIdx})">Download PDF Instead</button>`;
       }
     }
 
@@ -609,11 +742,7 @@
 
       const page = await pdfDoc.getPage(num);
       const unscaled = page.getViewport({ scale: 1 });
-
-      const baseWidth = isFullScreen
-        ? window.innerWidth
-        : Math.max(280, canvasStage.clientWidth - 16);
-
+      const baseWidth = isFullScreen ? window.innerWidth : Math.max(280, canvasStage.clientWidth - 16);
       const fitScale = (baseWidth / unscaled.width) * zoomFactor;
       const viewport = page.getViewport({ scale: fitScale });
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -652,10 +781,7 @@
 
     function changeZoom(delta) {
       const next = Math.round((zoomFactor + delta) * 10) / 10;
-      if (next >= 0.8 && next <= 2.6) {
-        zoomFactor = next;
-        renderPage(currentPage);
-      }
+      if (next >= 0.8 && next <= 2.6) { zoomFactor = next; renderPage(currentPage); }
     }
 
     document.getElementById("prevPageBtn").onclick = () => changePage(-1);
@@ -664,7 +790,6 @@
     document.getElementById("nextPageBtn").onclick = () => changePage(1);
     document.getElementById("nextPageBtn2").onclick = () => changePage(1);
     document.getElementById("fsNextBtn").onclick = () => changePage(1);
-
     document.getElementById("zoomInBtn").onclick = () => changeZoom(0.2);
     document.getElementById("zoomOutBtn").onclick = () => changeZoom(-0.2);
     document.getElementById("fsZoomIn").onclick = () => changeZoom(0.25);
@@ -692,10 +817,8 @@
     }
 
     function toggleTimer() {
-      if (timerInt) {
-        stopTimer();
-        startTimerBtn.textContent = "Resume";
-      } else {
+      if (timerInt) { stopTimer(); startTimerBtn.textContent = "Resume"; }
+      else {
         startTimerBtn.textContent = "Pause";
         fsTimerToggle.textContent = "⏸";
         timerInt = setInterval(() => {
