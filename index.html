@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeyondBoard 2027 — CBSE Class 10 Sample Papers</title>
   <meta name="description" content="Free CBSE Class 10 (2026-27) Mathematics Standard & Science Beyond-HOTS Sample Papers with In-Built Reader and Exam Timer." />
-  <!-- PDF.js for reliable in-browser PDF rendering on Mobile & Desktop -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -117,7 +116,7 @@
     }
     .open-arrow { color: var(--primary); }
 
-    /* VIEW 2: PAPERS LIST FOR SELECTED SUBJECT */
+    /* VIEW 2: PAPERS LIST */
     .view-hidden { display: none !important; }
     .breadcrumb-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
@@ -179,35 +178,114 @@
     }
 
     .canvas-stage {
-      background: #1e293b; border: 1px solid var(--border); border-radius: 14px;
-      padding: 0.75rem; min-height: 460px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; overflow-x: auto; position: relative;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.5rem; min-height: 460px; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start; overflow-x: auto; position: relative;
     }
-    #pdfCanvas { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); background: #fff; }
+    #pdfCanvas { display: block; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); background: #fff; }
     .reader-status { color: #cbd5e1; font-weight: 700; font-size: 0.95rem; text-align: center; padding: 2rem; }
     .bottom-pager {
       margin-top: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem;
     }
 
-    /* FULL SCREEN READER MODE */
+    /* FLOATING FULLSCREEN OVERLAYS (Hidden in normal mode) */
+    .fs-timer-corner, .fs-pager-corner { display: none; }
+
+    /* PURE PDF FULL SCREEN MODE */
     #readerView.fullscreen-mode {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: var(--bg);
-      padding: 0.75rem 1rem 1.5rem;
-      overflow-y: auto;
+      background: #000;
+      padding: 0;
+      margin: 0;
       width: 100vw;
       height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
-    #readerView.fullscreen-mode .reader-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow);
+    #readerView.fullscreen-mode .breadcrumb-bar,
+    #readerView.fullscreen-mode .reader-toolbar,
+    #readerView.fullscreen-mode .bottom-pager {
+      display: none !important;
     }
     #readerView.fullscreen-mode .canvas-stage {
-      min-height: calc(100vh - 180px);
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      background: #000;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+    }
+    #readerView.fullscreen-mode #pdfCanvas {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: auto !important;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Floating Timer at Top-Right Corner of PDF */
+    #readerView.fullscreen-mode .fs-timer-corner {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 10001;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .fs-mini-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.18rem 0.48rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .fs-exit-btn {
+      background: rgba(239, 68, 68, 0.85);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Floating Minimal Page Switcher at Bottom-Right */
+    #readerView.fullscreen-mode .fs-pager-corner {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 10001;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     footer {
@@ -296,7 +374,21 @@
         </div>
       </div>
 
-      <div class="canvas-stage">
+      <!-- FLOATING TOP-RIGHT TIMER (ONLY VISIBLE IN FULLSCREEN) -->
+      <div class="fs-timer-corner">
+        <span>⏱ <span id="fsExamClock">03:00:00</span></span>
+        <button class="fs-mini-btn" id="fsTimerToggle">▶</button>
+        <button class="fs-exit-btn" id="fsExitBtn" title="Exit Full Screen">✕</button>
+      </div>
+
+      <!-- FLOATING BOTTOM-RIGHT PAGE ARROWS (ONLY VISIBLE IN FULLSCREEN) -->
+      <div class="fs-pager-corner">
+        <button class="fs-mini-btn" id="fsPrevBtn">◀</button>
+        <span id="fsPageLabel">1 / -</span>
+        <button class="fs-mini-btn" id="fsNextBtn">▶</button>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
         <div class="reader-status" id="readerStatus">Loading sample paper...</div>
         <canvas id="pdfCanvas" style="display:none;"></canvas>
       </div>
@@ -321,12 +413,8 @@
   </footer>
 
   <script>
-    // Configure PDF.js Worker
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-    // =========================================================
-    // SUBJECTS & SAMPLE PAPERS DATA (Matched to Sample_Papers/)
-    // =========================================================
     const SUBJECTS = [
       {
         id: "maths",
@@ -336,55 +424,13 @@
         iconClass: "icon-math",
         summary: "7 original Beyond-HOTS & Olympiad-level Mathematics Standard sample papers aligned to the 2026–27 CBSE blueprint.",
         papers: [
-          {
-            title: "Mathematics Standard — Sample Paper 1",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 2",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Competency-based mock paper with zero NCERT clones.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_2_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 3",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "High-difficulty board pattern paper with case studies.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_3_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 4",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Challenging multi-concept mock paper for 95%+ preparation.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_4_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 5",
-            tag: "Final Boss",
-            pages: "80 Marks • 3 Hours",
-            desc: "Ultra-challenging board mock with optics & geometry crossovers.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_5_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 6",
-            tag: "Achievers Beast",
-            pages: "80 Marks • 3 Hours",
-            desc: "Olympiad & Beyond-HOTS competency edition (Achievers Series).",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_6_2026-27.pdf"
-          },
-          {
-            title: "Mathematics Standard — Sample Paper 7",
-            tag: "Zero Overlap",
-            pages: "80 Marks • 3 Hours",
-            desc: "Fresh high-difficulty mock paper with zero overlap.",
-            file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_7_2026-27.pdf"
-          }
+          { title: "Mathematics Standard — Sample Paper 1", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Competency-based mock paper with zero NCERT clones.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_2_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty board pattern paper with case studies.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_3_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 4", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Challenging multi-concept mock paper for 95%+ preparation.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_4_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 5", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Ultra-challenging board mock with optics & geometry crossovers.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_5_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 6", tag: "Achievers Beast", pages: "80 Marks • 3 Hours", desc: "Olympiad & Beyond-HOTS competency edition (Achievers Series).", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_6_2026-27.pdf" },
+          { title: "Mathematics Standard — Sample Paper 7", tag: "Zero Overlap", pages: "80 Marks • 3 Hours", desc: "Fresh high-difficulty mock paper with zero overlap.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_7_2026-27.pdf" }
         ]
       },
       {
@@ -395,61 +441,29 @@
         iconClass: "icon-sci",
         summary: "5 competency & Olympiad-level Science sample papers covering Biology, Chemistry, and Physics.",
         papers: [
-          {
-            title: "Science (086) — Sample Paper 1",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics.",
-            file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf"
-          },
-          {
-            title: "Science (086) — Sample Paper 2",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Competency-based paper with experimental stems and diagrams.",
-            file: "Sample_Papers/CBSE_Class10_Science_SQP_2_2026-27.pdf"
-          },
-          {
-            title: "Science (086) — Sample Paper 3",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "High-difficulty board mock with case studies & assertion-reason.",
-            file: "Sample_Papers/CBSE_Class10_Science_SQP_3_2026-27.pdf"
-          },
-          {
-            title: "Science (086) — Sample Paper 4",
-            tag: "2026–27 SQP",
-            pages: "80 Marks • 3 Hours",
-            desc: "Full syllabus mock paper strictly excluding deleted topics.",
-            file: "Sample_Papers/CBSE_Class10_Science_SQP_4_2026-27.pdf"
-          },
-          {
-            title: "Science (086) — Sample Paper 5",
-            tag: "Final Boss",
-            pages: "80 Marks • 3 Hours",
-            desc: "Ultimate Olympiad & Beyond-HOTS Science board predictor.",
-            file: "Sample_Papers/CBSE_Class10_Science_SQP_5_2026-27.pdf"
-          }
+          { title: "Science (086) — Sample Paper 1", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics.", file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf" },
+          { title: "Science (086) — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Competency-based paper with experimental stems and diagrams.", file: "Sample_Papers/CBSE_Class10_Science_SQP_2_2026-27.pdf" },
+          { title: "Science (086) — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty board mock with case studies & assertion-reason.", file: "Sample_Papers/CBSE_Class10_Science_SQP_3_2026-27.pdf" },
+          { title: "Science (086) — Sample Paper 4", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Full syllabus mock paper strictly excluding deleted topics.", file: "Sample_Papers/CBSE_Class10_Science_SQP_4_2026-27.pdf" },
+          { title: "Science (086) — Sample Paper 5", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Ultimate Olympiad & Beyond-HOTS Science board predictor.", file: "Sample_Papers/CBSE_Class10_Science_SQP_5_2026-27.pdf" }
         ]
       }
     ];
 
-    // View Elements
     const subjectsView = document.getElementById("subjectsView");
     const papersView = document.getElementById("papersView");
     const readerView = document.getElementById("readerView");
-    const fullScreenBtn = document.getElementById("fullScreenBtn");
+    const canvasStage = document.getElementById("canvasStage");
 
     let currentSubject = null;
     let pdfDoc = null;
     let currentPage = 1;
-    let renderScale = 1.35;
+    let zoomFactor = 1.0;
     let isRendering = false;
     let isFullScreen = false;
     let timerSec = 10800;
     let timerInt = null;
 
-    // Render Subject Headings
     function renderSubjects() {
       document.getElementById("subjectGrid").innerHTML = SUBJECTS.map(sub => `
         <article class="subject-card" onclick="openSubject('${sub.id}')">
@@ -515,41 +529,39 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // =========================================================
-    // FULL SCREEN MODE LOGIC
-    // =========================================================
+    // FULL SCREEN MODE (Pure PDF + Floating Corner Timer)
     function enterFullScreen() {
       isFullScreen = true;
+      zoomFactor = 1.0;
       readerView.classList.add("fullscreen-mode");
       document.body.style.overflow = "hidden";
-      fullScreenBtn.textContent = "✕ Exit Full";
       if (readerView.requestFullscreen) {
         readerView.requestFullscreen().catch(() => {});
       }
+      setTimeout(() => renderPage(currentPage), 120);
     }
 
     function exitFullScreen() {
       if (!isFullScreen) return;
       isFullScreen = false;
+      zoomFactor = 1.0;
       readerView.classList.remove("fullscreen-mode");
       document.body.style.overflow = "";
-      fullScreenBtn.textContent = "⛶ Full Screen";
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
+      setTimeout(() => renderPage(currentPage), 120);
     }
 
-    fullScreenBtn.onclick = () => {
-      if (isFullScreen) exitFullScreen();
-      else enterFullScreen();
-    };
+    document.getElementById("fullScreenBtn").onclick = enterFullScreen;
+    document.getElementById("fsExitBtn").onclick = exitFullScreen;
 
     document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement && isFullScreen) {
         isFullScreen = false;
         readerView.classList.remove("fullscreen-mode");
         document.body.style.overflow = "";
-        fullScreenBtn.textContent = "⛶ Full Screen";
+        setTimeout(() => renderPage(currentPage), 120);
       }
     });
 
@@ -557,9 +569,13 @@
       if (e.key === "Escape" && isFullScreen) exitFullScreen();
     });
 
-    // =========================================================
-    // IN-BUILT PDF.JS READER
-    // =========================================================
+    window.addEventListener("resize", () => {
+      if (pdfDoc && !readerView.classList.contains("view-hidden")) {
+        renderPage(currentPage);
+      }
+    });
+
+    // IN-BUILT PDF.JS READER (Auto-Fits Device Width)
     const canvas = document.getElementById("pdfCanvas");
     const ctx = canvas.getContext("2d");
     const readerStatus = document.getElementById("readerStatus");
@@ -578,15 +594,16 @@
       readerStatus.textContent = "Loading PDF inside viewer...";
       document.getElementById("pageNum").textContent = "1";
       document.getElementById("pageCount").textContent = "-";
+      document.getElementById("fsPageLabel").textContent = "1 / -";
 
       try {
         pdfDoc = await pdfjsLib.getDocument(paper.file).promise;
         document.getElementById("pageCount").textContent = pdfDoc.numPages;
         currentPage = 1;
-        renderScale = window.innerWidth < 600 ? 1.15 : 1.45;
+        zoomFactor = 1.0;
         await renderPage(currentPage);
       } catch (err) {
-        readerStatus.innerHTML = `Could not load PDF in viewer. Make sure the file exists in <code>Sample_Papers/</code>.<br><br><a class="btn btn-primary" href="${paper.file}" target="_blank">Open Raw PDF</a>`;
+        readerStatus.innerHTML = `Could not load PDF in viewer.<br><br><a class="btn btn-primary" href="${paper.file}" target="_blank">Open Raw PDF</a>`;
       }
     }
 
@@ -595,13 +612,21 @@
       isRendering = true;
 
       const page = await pdfDoc.getPage(num);
-      const viewport = page.getViewport({ scale: renderScale });
+      const unscaled = page.getViewport({ scale: 1 });
+
+      // Match exact device width in fullscreen, or container width in normal mode
+      const targetWidth = isFullScreen
+        ? window.innerWidth
+        : Math.max(280, canvasStage.clientWidth - 16);
+
+      const fitScale = (targetWidth / unscaled.width) * (isFullScreen ? 1.0 : zoomFactor);
+      const viewport = page.getViewport({ scale: fitScale });
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(viewport.width * dpr);
       canvas.height = Math.floor(viewport.height * dpr);
-      canvas.style.width = `${viewport.width}px`;
-      canvas.style.height = `${viewport.height}px`;
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       await page.render({ canvasContext: ctx, viewport }).promise;
@@ -609,13 +634,12 @@
       readerStatus.style.display = "none";
       canvas.style.display = "block";
       document.getElementById("pageNum").textContent = num;
+      document.getElementById("fsPageLabel").textContent = `${num} / ${pdfDoc.numPages}`;
 
       const isFirst = num <= 1;
       const isLast = num >= pdfDoc.numPages;
-      document.getElementById("prevPageBtn").disabled = isFirst;
-      document.getElementById("prevPageBtn2").disabled = isFirst;
-      document.getElementById("nextPageBtn").disabled = isLast;
-      document.getElementById("nextPageBtn2").disabled = isLast;
+      ["prevPageBtn", "prevPageBtn2", "fsPrevBtn"].forEach(id => document.getElementById(id).disabled = isFirst);
+      ["nextPageBtn", "nextPageBtn2", "fsNextBtn"].forEach(id => document.getElementById(id).disabled = isLast);
 
       isRendering = false;
     }
@@ -626,40 +650,57 @@
       if (target >= 1 && target <= pdfDoc.numPages) {
         currentPage = target;
         renderPage(currentPage);
-        document.querySelector(".reader-toolbar").scrollIntoView({ behavior: "smooth" });
+        if (isFullScreen) readerView.scrollTo({ top: 0, behavior: "smooth" });
+        else document.querySelector(".reader-toolbar").scrollIntoView({ behavior: "smooth" });
       }
     }
 
     document.getElementById("prevPageBtn").onclick = () => changePage(-1);
     document.getElementById("prevPageBtn2").onclick = () => changePage(-1);
+    document.getElementById("fsPrevBtn").onclick = () => changePage(-1);
     document.getElementById("nextPageBtn").onclick = () => changePage(1);
     document.getElementById("nextPageBtn2").onclick = () => changePage(1);
-    document.getElementById("zoomInBtn").onclick = () => { if (renderScale < 2.4) { renderScale += 0.25; renderPage(currentPage); } };
-    document.getElementById("zoomOutBtn").onclick = () => { if (renderScale > 0.75) { renderScale -= 0.25; renderPage(currentPage); } };
+    document.getElementById("fsNextBtn").onclick = () => changePage(1);
+    document.getElementById("zoomInBtn").onclick = () => { if (zoomFactor < 2.0) { zoomFactor += 0.2; renderPage(currentPage); } };
+    document.getElementById("zoomOutBtn").onclick = () => { if (zoomFactor > 0.6) { zoomFactor -= 0.2; renderPage(currentPage); } };
 
-    // 3-Hour Exam Timer
+    // 3-Hour Exam Timer (Synced between Toolbar & Fullscreen Corner)
     const examClock = document.getElementById("examClock");
+    const fsExamClock = document.getElementById("fsExamClock");
     const startTimerBtn = document.getElementById("startTimerBtn");
+    const fsTimerToggle = document.getElementById("fsTimerToggle");
+
     function updateClock() {
       const h = String(Math.floor(timerSec / 3600)).padStart(2, "0");
       const m = String(Math.floor((timerSec % 3600) / 60)).padStart(2, "0");
       const s = String(timerSec % 60).padStart(2, "0");
-      examClock.textContent = `${h}:${m}:${s}`;
+      const str = `${h}:${m}:${s}`;
+      examClock.textContent = str;
+      fsExamClock.textContent = str;
     }
+
     function stopTimer() {
       clearInterval(timerInt); timerInt = null;
       startTimerBtn.textContent = "Start";
+      fsTimerToggle.textContent = "▶";
     }
-    startTimerBtn.onclick = () => {
-      if (timerInt) { stopTimer(); startTimerBtn.textContent = "Resume"; }
-      else {
+
+    function toggleTimer() {
+      if (timerInt) {
+        stopTimer();
+        startTimerBtn.textContent = "Resume";
+      } else {
         startTimerBtn.textContent = "Pause";
+        fsTimerToggle.textContent = "⏸";
         timerInt = setInterval(() => {
           if (timerSec > 0) { timerSec--; updateClock(); }
           else { stopTimer(); alert("3 Hours Completed!"); }
         }, 1000);
       }
-    };
+    }
+
+    startTimerBtn.onclick = toggleTimer;
+    fsTimerToggle.onclick = toggleTimer;
     document.getElementById("resetTimerBtn").onclick = () => { stopTimer(); timerSec = 10800; updateClock(); };
 
     // Theme & Share
