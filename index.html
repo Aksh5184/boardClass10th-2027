@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeyondBoard 2027 — CBSE Class 10 Sample Papers</title>
-  <meta name="description" content="Free CBSE Class 10 (2026-27) Mathematics Standard & Science Beyond-HOTS Sample Papers with In-Built Reader and Exam Timer." />
+  <meta name="description" content="Free CBSE Class 10 (2026-27) Maths Standard, Science, Social Science (SST), English, Hindi & AI Beyond-HOTS Sample Papers with In-Built Reader and Exam Timer." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -89,7 +90,7 @@
       background: linear-gradient(90deg, #3b82f6, #10b981);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 0.95rem; }
 
     /* VIEW 1: SUBJECT HEADINGS GRID */
     .section-title { font-weight: 800; margin-bottom: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
@@ -101,13 +102,19 @@
       display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
     }
     .subject-card:hover { transform: translateY(-4px); border-color: var(--primary); background: var(--card-hover); }
+    .subject-card.soon { opacity: 0.88; }
     .subject-icon {
       width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
       font-size: 1.5rem; font-weight: 900; margin-bottom: 0.85rem;
     }
     .icon-math { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
     .icon-sci { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .subject-card h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 0.3rem; }
+    .icon-sst { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .icon-eng { background: rgba(236, 72, 153, 0.16); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.35); }
+    .icon-hin { background: rgba(139, 92, 246, 0.16); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.35); }
+    .icon-ai  { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
+
+    .subject-card h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 0.3rem; }
     .subject-code { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; display: inline-block; }
     .subject-card p { font-size: 0.9rem; color: var(--muted); }
     .subject-footer {
@@ -115,6 +122,10 @@
       padding-top: 0.9rem; border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 700;
     }
     .open-arrow { color: var(--primary); }
+    .soon-badge {
+      font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16); color: var(--muted); border: 1px solid var(--border);
+    }
 
     /* VIEW 2: PAPERS LIST */
     .view-hidden { display: none !important; }
@@ -160,6 +171,13 @@
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-green { background: var(--accent); color: #fff; }
+
+    .empty-state {
+      background: var(--card); border: 1px dashed var(--border); border-radius: 16px;
+      padding: 2.5rem 1.5rem; text-align: center; grid-column: 1 / -1;
+    }
+    .empty-state h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 0.45rem; }
+    .empty-state p { color: var(--muted); font-size: 0.92rem; max-width: 480px; margin: 0 auto 1.2rem; }
 
     /* VIEW 3: IN-BUILT PDF READER */
     .reader-toolbar {
@@ -301,7 +319,7 @@
       <div class="hero">
         <div class="pill">CBSE Class X • Session 2026–27 Syllabus</div>
         <h1>Select Your <span>Subject</span> to Start Practicing</h1>
-        <p>100% original Beyond-HOTS & Olympiad-level board mock papers. Sample Paper 1 of every subject is completely free with no ads.</p>
+        <p>100% original Beyond-HOTS & Olympiad-level board mock papers across Maths, Science, SST, English, Hindi & AI. Sample Paper 1 of every subject is completely free with no ads.</p>
       </div>
 
       <div class="section-title">Choose a Subject</div>
@@ -391,7 +409,7 @@
       </div>
 
       <button class="btn btn-primary" id="gateActionBtn" style="width:100%; padding:0.8rem; font-size:0.92rem;">
-        Watch Ad to Open
+        Visit Sponsor to Open
       </button>
       <a class="btn btn-green" id="gateDirectDownload" href="#" target="_blank" download style="width:100%; padding:0.8rem; font-size:0.92rem; display:none;">
         ✓ Ready — Click to Download PDF
@@ -428,6 +446,7 @@
         code: "CBSE CODE 041 • 2026–27",
         icon: "∑",
         iconClass: "icon-math",
+        durationSec: 10800,
         summary: "7 original Beyond-HOTS & Olympiad-level Mathematics Standard sample papers aligned to the 2026–27 CBSE blueprint.",
         papers: [
           { title: "Mathematics Standard — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Full syllabus Beyond-HOTS mock paper with Sections A to E. 100% Free to open & download.", file: "Sample_Papers/CBSE_Class10_Maths_Standard_SQP_1_2026-27.pdf" },
@@ -445,6 +464,7 @@
         code: "CBSE CODE 086 • 2026–27",
         icon: "⚛",
         iconClass: "icon-sci",
+        durationSec: 10800,
         summary: "5 competency & Olympiad-level Science sample papers covering Biology, Chemistry, and Physics.",
         papers: [
           { title: "Science (086) — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Official 2026–27 blueprint across Biology, Chemistry, and Physics. 100% Free to open & download.", file: "Sample_Papers/CBSE_Class10_Science_SQP_1_2026-27.pdf" },
@@ -452,6 +472,67 @@
           { title: "Science (086) — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty board mock with case studies & assertion-reason.", file: "Sample_Papers/CBSE_Class10_Science_SQP_3_2026-27.pdf" },
           { title: "Science (086) — Sample Paper 4", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Full syllabus mock paper strictly excluding deleted topics.", file: "Sample_Papers/CBSE_Class10_Science_SQP_4_2026-27.pdf" },
           { title: "Science (086) — Sample Paper 5", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Ultimate Olympiad & Beyond-HOTS Science board predictor.", file: "Sample_Papers/CBSE_Class10_Science_SQP_5_2026-27.pdf" }
+        ]
+      },
+      {
+        id: "sst",
+        name: "Social Science (SST)",
+        code: "CBSE CODE 087 • 2026–27",
+        icon: "🌍",
+        iconClass: "icon-sst",
+        durationSec: 10800,
+        summary: "5 Beyond-HOTS Social Science sample papers covering History, Geography, Political Science & Economics with map work.",
+        papers: [
+          { title: "Social Science (087) — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Full 20-20-20-20 blueprint across History, Geography, Civics & Economics with map work. 100% Free.", file: "Sample_Papers/CBSE_Class10_SST_SQP_1_2026-27.pdf" },
+          { title: "Social Science (087) — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-level competency mock with source-based case studies and tricky Assertion-Reason MCQs.", file: "Sample_Papers/CBSE_Class10_SST_SQP_2_2026-27.pdf" },
+          { title: "Social Science (087) — Sample Paper 3", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "Analytical board mock with picture-based questions, data interpretation & map work.", file: "Sample_Papers/CBSE_Class10_SST_SQP_3_2026-27.pdf" },
+          { title: "Social Science (087) — Sample Paper 4", tag: "Beyond Achievers", pages: "80 Marks • 3 Hours", desc: "Ultra-challenging mock with closely worded distractors and multi-chapter synthesis.", file: "Sample_Papers/CBSE_Class10_SST_SQP_4_2026-27.pdf" },
+          { title: "Social Science (087) — Sample Paper 5", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Final Boss 2026–27 SST predictor with fresh map locations & complete marking scheme.", file: "Sample_Papers/CBSE_Class10_SST_SQP_5_2026-27.pdf" }
+        ]
+      },
+      {
+        id: "english",
+        name: "English (Lang. & Lit.)",
+        code: "CBSE CODE 184 • 2026–27",
+        icon: "Aa",
+        iconClass: "icon-eng",
+        durationSec: 10800,
+        summary: "Beyond-HOTS English Language & Literature sample papers with critical reading passages, grammar & analytical literature questions.",
+        papers: [
+          // Upload PDFs to Sample_Papers/ and uncomment these lines to make English live:
+          // { title: "English (184) — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Critical reading, grammar, writing & First Flight / Footprints competency mock. 100% Free.", file: "Sample_Papers/CBSE_Class10_English_SQP_1_2026-27.pdf" },
+          // { title: "English (184) — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty unseen passages & closely worded literary analysis MCQs.", file: "Sample_Papers/CBSE_Class10_English_SQP_2_2026-27.pdf" },
+          // { title: "English (184) — Sample Paper 3", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Ultimate Beyond-HOTS board mock for 95%+ English preparation.", file: "Sample_Papers/CBSE_Class10_English_SQP_3_2026-27.pdf" }
+        ]
+      },
+      {
+        id: "hindi",
+        name: "Hindi (Course A)",
+        code: "CBSE CODE 002 • 2026–27",
+        icon: "अ",
+        iconClass: "icon-hin",
+        durationSec: 10800,
+        summary: "Competency-based Hindi Course A (Kshitij & Kritika) sample papers aligned to the 2026–27 CBSE board pattern.",
+        papers: [
+          // Upload PDFs to Sample_Papers/ and uncomment these lines to make Hindi live:
+          // { title: "Hindi Course A (002) — Sample Paper 1", tag: "Free Sample", free: true, pages: "80 Marks • 3 Hours", desc: "Full 15-question 2026–27 Kshitij & Kritika competency mock. 100% Free.", file: "Sample_Papers/CBSE_Class10_Hindi_A_SQP_1_2026-27.pdf" },
+          // { title: "Hindi Course A (002) — Sample Paper 2", tag: "2026–27 SQP", pages: "80 Marks • 3 Hours", desc: "High-difficulty unseen passages, grammar & deep literary analysis.", file: "Sample_Papers/CBSE_Class10_Hindi_A_SQP_2_2026-27.pdf" },
+          // { title: "Hindi Course A (002) — Sample Paper 3", tag: "Final Boss", pages: "80 Marks • 3 Hours", desc: "Ultimate Beyond-HOTS Hindi Course A board mock paper.", file: "Sample_Papers/CBSE_Class10_Hindi_A_SQP_3_2026-27.pdf" }
+        ]
+      },
+      {
+        id: "ai",
+        name: "Artificial Intelligence",
+        code: "CBSE CODE 417 • 2026–27",
+        icon: "🤖",
+        iconClass: "icon-ai",
+        durationSec: 7200,
+        summary: "50-mark competency sample papers covering Employability Skills, AI Project Cycle, Evaluation, Computer Vision & NLP.",
+        papers: [
+          // Upload PDFs to Sample_Papers/ and uncomment these lines to make AI live:
+          // { title: "Artificial Intelligence (417) — Sample Paper 1", tag: "Free Sample", free: true, pages: "50 Marks • 2 Hours", desc: "Full 2026–27 blueprint covering Employability Skills, ML, CV & NLP. 100% Free.", file: "Sample_Papers/CBSE_Class10_AI_SQP_1_2026-27.pdf" },
+          // { title: "Artificial Intelligence (417) — Sample Paper 2", tag: "2026–27 SQP", pages: "50 Marks • 2 Hours", desc: "Tricky confusion matrix, TF-IDF & bioethics competency questions.", file: "Sample_Papers/CBSE_Class10_AI_SQP_2_2026-27.pdf" },
+          // { title: "Artificial Intelligence (417) — Sample Paper 3", tag: "Final Boss", pages: "50 Marks • 2 Hours", desc: "High-difficulty board mock for scoring 50/50 in AI theory.", file: "Sample_Papers/CBSE_Class10_AI_SQP_3_2026-27.pdf" }
         ]
       }
     ];
@@ -468,6 +549,7 @@
     let zoomFactor = 1.0;
     let isRendering = false;
     let isFullScreen = false;
+    let defaultDurationSec = 10800;
     let timerSec = 10800;
     let timerInt = null;
 
@@ -484,7 +566,7 @@
     function openAdGate(mode, paperIdx) {
       const paper = currentSubject.papers[paperIdx];
 
-      // Paper 1 of Maths & Science are 100% free — bypass ad gate completely
+      // Paper 1 of every subject is 100% free — bypass ad gate completely
       if (paper.free) {
         if (mode === "preview") {
           openInBuiltReader(paperIdx);
@@ -508,17 +590,17 @@
       if (mode === "preview") {
         document.getElementById("gateIcon").textContent = "📖";
         document.getElementById("gateHeading").textContent = "Open Sample Paper";
-        document.getElementById("gateDesc").textContent = "BeyondBoard is 100% free for students. View 1 brief sponsor message to open this paper in the in-built reader.";
+        document.getElementById("gateDesc").textContent = "BeyondBoard is 100% free for students. Visit 1 brief sponsor link to open this paper in the in-built reader.";
         gateStepBadge.style.display = "none";
-        gateActionBtn.textContent = "Watch Ad to Open";
+        gateActionBtn.textContent = "Visit Sponsor to Open";
         document.getElementById("gateNote").textContent = "Opens 1 sponsor tab briefly • Your paper unlocks in 5 seconds.";
       } else {
         document.getElementById("gateIcon").textContent = "⬇";
         document.getElementById("gateHeading").textContent = "Download Print-Ready PDF";
-        document.getElementById("gateDesc").textContent = "Viewing 2 brief sponsor messages keeps our servers and 2026–27 sample papers completely free for everyone.";
+        document.getElementById("gateDesc").textContent = "Visiting 2 brief sponsor links keeps our servers and 2026–27 sample papers completely free for everyone.";
         gateStepBadge.style.display = "block";
         gateStepBadge.textContent = "Step 1 of 2";
-        gateActionBtn.textContent = "Watch Ad to Download (1/2)";
+        gateActionBtn.textContent = "Visit Sponsor to Download (1/2)";
         document.getElementById("gateNote").textContent = "2 quick sponsor checks (5s each) • PDF download unlocks right after.";
       }
 
@@ -542,7 +624,6 @@
     gateActionBtn.onclick = () => {
       if (!pendingAction) return;
 
-      // Open Adsterra Smartlink in a new tab
       window.open(SPONSOR_AD_URL, "_blank");
 
       gateActionBtn.disabled = true;
@@ -555,7 +636,7 @@
 
       let secondsLeft = 5;
       gateActionBtn.textContent = totalSteps === 2
-        ? `Verifying Ad ${currentStep} of 2 (${secondsLeft}s)...`
+        ? `Verifying Step ${currentStep} of 2 (${secondsLeft}s)...`
         : `Unlocking in ${secondsLeft}s...`;
       gateProgressBar.style.width = `${basePct + stepSpan * 0.15}%`;
 
@@ -566,22 +647,20 @@
 
         if (secondsLeft > 0) {
           gateActionBtn.textContent = totalSteps === 2
-            ? `Verifying Ad ${currentStep} of 2 (${secondsLeft}s)...`
+            ? `Verifying Step ${currentStep} of 2 (${secondsLeft}s)...`
             : `Unlocking in ${secondsLeft}s...`;
         } else {
           clearInterval(gateTimer);
           pendingAction.adsWatched++;
 
           if (pendingAction.adsWatched < pendingAction.adsRequired) {
-            // Ready for Ad 2 of 2
             gateStepBadge.textContent = "Step 2 of 2 — Almost Ready!";
             gateActionBtn.disabled = false;
-            gateActionBtn.textContent = "Watch Ad 2 of 2 to Download";
+            gateActionBtn.textContent = "Visit Sponsor 2 of 2 to Download";
           } else if (pendingAction.mode === "preview") {
             closeAdGate();
             openInBuiltReader(pendingAction.paperIdx);
           } else {
-            // Both download ads completed -> Unlock Download
             gateStepBadge.textContent = "✓ Verified — Download Ready";
             gateActionBtn.style.display = "none";
             gateDirectDownload.href = pendingAction.paper.file;
@@ -597,8 +676,11 @@
 
     // Render Subject Headings
     function renderSubjects() {
-      document.getElementById("subjectGrid").innerHTML = SUBJECTS.map(sub => `
-        <article class="subject-card" onclick="openSubject('${sub.id}')">
+      document.getElementById("subjectGrid").innerHTML = SUBJECTS.map(sub => {
+        const count = sub.papers.length;
+        const isSoon = count === 0;
+        return `
+        <article class="subject-card ${isSoon ? 'soon' : ''}" onclick="openSubject('${sub.id}')">
           <div>
             <div class="subject-icon ${sub.iconClass}">${sub.icon}</div>
             <span class="subject-code">${sub.code}</span>
@@ -606,11 +688,15 @@
             <p>${sub.summary}</p>
           </div>
           <div class="subject-footer">
-            <span>${sub.papers.length} Sample Papers</span>
-            <span class="open-arrow">View Papers →</span>
+            <span>${isSoon ? 'Uploading Soon' : `${count} Sample Papers`}</span>
+            ${isSoon
+              ? `<span class="soon-badge">Coming Soon</span>`
+              : `<span class="open-arrow">View Papers →</span>`
+            }
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function showSubjects() {
@@ -627,32 +713,43 @@
       if (!currentSubject) return;
 
       document.getElementById("activeSubjectHeading").textContent = currentSubject.name;
-      document.getElementById("paperGrid").innerHTML = currentSubject.papers.map((p, idx) => {
-        const isFree = Boolean(p.free);
-        return `
-        <article class="paper-card">
-          <div>
-            <div class="paper-top">
-              <span style="font-size:0.74rem;font-weight:800;color:var(--primary);text-transform:uppercase;">${currentSubject.name}</span>
-              <span class="tag ${isFree ? 'tag-free' : ''}">${p.tag}</span>
-            </div>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
+
+      if (currentSubject.papers.length === 0) {
+        document.getElementById("paperGrid").innerHTML = `
+          <div class="empty-state">
+            <h3>${currentSubject.name} Papers Are Coming Soon</h3>
+            <p>We are currently finalizing our Beyond-HOTS 2026–27 ${currentSubject.name} sample papers. Check back shortly — Sample Paper 1 will be 100% free with no ads.</p>
+            <button class="btn btn-primary" onclick="showSubjects()">← Explore Available Subjects</button>
           </div>
-          <div>
-            <div class="meta"><span>${p.pages}</span><span>${isFree ? 'No Ads • Free' : 'Free PDF'}</span></div>
-            <div class="actions">
-              ${isFree
-                ? `<button class="btn btn-primary" onclick="openInBuiltReader(${idx})">📖 Read Free</button>
-                   <a class="btn btn-outline" href="${p.file}" target="_blank" download>⬇ Download</a>`
-                : `<button class="btn btn-primary" onclick="openAdGate('preview', ${idx})">▶ Watch Ad to Open</button>
-                   <button class="btn btn-outline" onclick="openAdGate('download', ${idx})">⬇ Download</button>`
-              }
+        `;
+      } else {
+        document.getElementById("paperGrid").innerHTML = currentSubject.papers.map((p, idx) => {
+          const isFree = Boolean(p.free);
+          return `
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span style="font-size:0.74rem;font-weight:800;color:var(--primary);text-transform:uppercase;">${currentSubject.name}</span>
+                <span class="tag ${isFree ? 'tag-free' : ''}">${p.tag}</span>
+              </div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
             </div>
-          </div>
-        </article>
-      `;
-      }).join("");
+            <div>
+              <div class="meta"><span>${p.pages}</span><span>${isFree ? 'No Ads • Free' : 'Free PDF'}</span></div>
+              <div class="actions">
+                ${isFree
+                  ? `<button class="btn btn-primary" onclick="openInBuiltReader(${idx})">📖 Read Free</button>
+                     <a class="btn btn-outline" href="${p.file}" target="_blank" download>⬇ Download</a>`
+                  : `<button class="btn btn-primary" onclick="openAdGate('preview', ${idx})">▶ Open Paper</button>
+                     <button class="btn btn-outline" onclick="openAdGate('download', ${idx})">⬇ Download</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+        }).join("");
+      }
 
       subjectsView.classList.add("view-hidden");
       readerView.classList.add("view-hidden");
@@ -713,6 +810,12 @@
       activePaperIdx = paperIdx;
       const paper = currentSubject.papers[paperIdx];
       document.getElementById("readerTitle").textContent = paper.title;
+
+      // Match exam timer to subject (2 hrs for AI, 3 hrs for others)
+      stopTimer();
+      defaultDurationSec = currentSubject.durationSec || 10800;
+      timerSec = defaultDurationSec;
+      updateClock();
 
       papersView.classList.add("view-hidden");
       readerView.classList.remove("view-hidden");
@@ -795,7 +898,7 @@
     document.getElementById("fsZoomIn").onclick = () => changeZoom(0.25);
     document.getElementById("fsZoomOut").onclick = () => changeZoom(-0.25);
 
-    // 3-Hour Exam Timer
+    // Dynamic Exam Timer (3 Hours for 80-mark papers, 2 Hours for AI)
     const examClock = document.getElementById("examClock");
     const fsExamClock = document.getElementById("fsExamClock");
     const startTimerBtn = document.getElementById("startTimerBtn");
@@ -823,14 +926,14 @@
         fsTimerToggle.textContent = "⏸";
         timerInt = setInterval(() => {
           if (timerSec > 0) { timerSec--; updateClock(); }
-          else { stopTimer(); alert("3 Hours Completed!"); }
+          else { stopTimer(); alert("Exam Time Completed!"); }
         }, 1000);
       }
     }
 
     startTimerBtn.onclick = toggleTimer;
     fsTimerToggle.onclick = toggleTimer;
-    document.getElementById("resetTimerBtn").onclick = () => { stopTimer(); timerSec = 10800; updateClock(); };
+    document.getElementById("resetTimerBtn").onclick = () => { stopTimer(); timerSec = defaultDurationSec; updateClock(); };
 
     // Theme & Share
     const themeToggle = document.getElementById("themeToggle");
@@ -845,7 +948,7 @@
     };
 
     document.getElementById("shareBtn").onclick = async () => {
-      const data = { title: "BeyondBoard 2027 — Free Class 10 Sample Papers", text: "Free Beyond-HOTS CBSE Class 10 Maths & Science Sample Papers!", url: window.location.href };
+      const data = { title: "BeyondBoard 2027 — Free Class 10 Sample Papers", text: "Free Beyond-HOTS CBSE Class 10 Sample Papers!", url: window.location.href };
       if (navigator.share) { try { await navigator.share(data); } catch {} }
       else { navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
     };
