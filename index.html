@@ -6,6 +6,9 @@
   <title>BeyondBoard 2027 — CBSE Class 10 Sample Papers</title>
   <meta name="description" content="Free CBSE Class 10 (2026-27) Maths Standard, Science, Social Science (SST), English, Hindi & AI Beyond-HOTS Sample Papers with In-Built Reader and Exam Timer." />
   <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:title" content="BeyondBoard 2027 — CBSE Class 10 Sample Papers" />
+  <meta property="og:description" content="100% original Beyond-HOTS & Olympiad-level CBSE Class 10 (2026-27) sample papers. Sample Paper 1 of every subject is completely free." />
+  <meta property="og:image" content="https://beyond-hots-competency-sample-paper.netlify.app/logo.png" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -53,12 +56,11 @@
     }
     .logo {
       font-size: 1.25rem; font-weight: 900; letter-spacing: -0.03em;
-      cursor: pointer; display: flex; align-items: center; gap: 0.45rem;
+      cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
     }
-    .logo-badge {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
-      color: #fff; font-size: 0.85rem; display: grid; place-items: center; font-weight: 900;
+    .logo-img {
+      width: 32px; height: 32px; border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--border);
     }
     .logo span { color: var(--primary); }
     .nav-btns { display: flex; gap: 0.5rem; }
@@ -287,7 +289,7 @@
   <header>
     <nav class="nav">
       <div class="logo" onclick="showSubjects()">
-        <div class="logo-badge">B</div>
+        <img src="logo.png" alt="BeyondBoard" class="logo-img" />
         Beyond<span>Board</span> 2027
       </div>
       <div class="nav-btns">
